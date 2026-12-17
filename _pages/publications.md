@@ -13,7 +13,7 @@ nav_order: 2
 
 {% include bib_search.liquid %}
 
-<div class="publications">
+<div class="publications publication-list">
 
 <p class="publication-note"><strong>Note:</strong> An asterisk (<sup>*</sup>) denotes the corresponding author.</p>
 

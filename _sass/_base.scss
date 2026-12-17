@@ -227,6 +227,61 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+.home-research {
+  clear: both;
+  padding-top: 1rem;
+}
+
+.research-topics {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 1.75rem;
+}
+
+.research-topics h3 {
+  border-top: 3px solid var(--global-theme-color);
+  padding-top: 0.75rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.research-topics p,
+.home-service dd {
+  margin: 0;
+}
+
+.home-service dl {
+  display: grid;
+  gap: 0.25rem;
+  margin: 1rem 0 2rem;
+  padding: 1rem 1.25rem;
+  background: rgba(120, 165, 131, 0.1);
+  border-left: 3px solid var(--global-theme-color);
+}
+
+.home-service dt {
+  font-weight: 500;
+}
+
+.home-service dd + dt {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .research-topics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .home-service dl {
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 2rem;
+  }
+
+  .home-service dd + dt {
+    margin-top: 0;
+  }
+}
+
 .post-description {
   margin-bottom: 2rem;
   font-size: 0.875rem;

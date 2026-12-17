@@ -34,8 +34,38 @@ Link to your social media connections, too. This theme is set up to use [Font Aw
 
 Greetings! I am a Postdoctoral Researcher in the Hyperscale Systems and Cloud Architecture Lab at Nanyang Technological University (NTU), Singapore, working with [Prof. Dmitrii Ustiugov](https://ustiugov.github.io/). Previously, I was a PhD student at the Cloud and Distributed Systems ([CDS](https://cds-macau.github.io/)) Lab at University of Macau (2021.08–2025.08), co-supervised by [Prof. Huanle Xu (徐欢乐)](https://fic.um.edu.mo/people/huanlexu/) and [Prof. Kejiang Ye (叶可江)](https://people.ucas.edu.cn/~kejiang?language=en).
 
-### Research Interests
- 
-- **GPU virtualization:** Improving GPU utilization through temporal and spatial sharing while preserving performance isolation for co-located workloads.  
-- **LLM inference systems:** Accelerating LLM inference with adaptive recomputation and kernel fusion. 
-- **Multimodal/VLM serving:** Balancing accuracy and latency in multimodal inference through token pruning.
+<section class="home-research">
+  <h2 id="research-interests">Research Interests</h2>
+  <p>I design systems that improve GPU utilization and reduce inference latency for large language models and vision-language models.</p>
+  <div class="research-topics">
+    <div>
+      <h3>GPU virtualization</h3>
+      <p>I study how workloads can share GPU time and resources while maintaining performance isolation.</p>
+    </div>
+    <div>
+      <h3>LLM inference</h3>
+      <p>I use adaptive recomputation and kernel fusion to accelerate large language model inference.</p>
+    </div>
+    <div>
+      <h3>Multimodal serving</h3>
+      <p>I explore how pruning visual tokens can speed up vision-language models while preserving accuracy.</p>
+    </div>
+  </div>
+</section>
+
+<section class="home-service">
+  <h2 id="academic-service">Academic Service</h2>
+  <dl>
+    <dt>Journal Reviewer</dt>
+    <dd>
+      Journal of Systems Architecture (JoSA)<br>
+      IEEE Transactions on Cloud Computing (TCC)<br>
+      IEEE Transactions on Computers (TC)<br>
+      IEEE Transactions on Consumer Electronics (TCE)
+    </dd>
+    <dt>Technical Program Committee (TPC)</dt>
+    <dd>FAISys 2025, CCGrid 2027, ICDCS 2027</dd>
+    <dt>Web Chair</dt>
+    <dd>HIDS</dd>
+  </dl>
+</section>

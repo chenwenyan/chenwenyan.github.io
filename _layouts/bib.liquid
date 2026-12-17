@@ -266,7 +266,7 @@
         <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button">Website</a>
       {% endif %}
       {% assign citation = site.data.scholar_citations[entry.key] %}
-      {% if site.enable_publication_badges.google_scholar and citation and site.data.socials.scholar_userid %}
+      {% if site.enable_publication_badges.google_scholar and citation and citation.count > 0 and site.data.socials.scholar_userid %}
         {% assign scholar = site.data.socials.scholar_userid %}
         <a
           class="scholar-citations"

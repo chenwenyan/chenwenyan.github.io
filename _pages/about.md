@@ -46,8 +46,8 @@ Greetings! I am a Postdoctoral Researcher in the Hyperscale Systems and Cloud Ar
   <h2 id="research-interests">Research Interests</h2>
   <div class="research-topics">
     <div>
-      <h3>LLM and video inference</h3>
-      <p>Adaptive KV caching and speculative decoding for LLM serving. Video codec signals for streaming vision-language inference and agentic video analytics.</p>
+      <h3>Multimodal inference</h3>
+      <p>Using video codec signals to accelerate streaming vision-language inference and agentic video analytics. Adaptive KV caching and speculative decoding for LLM serving.</p>
     </div>
     <div>
       <h3>Cloud and GPU systems</h3>

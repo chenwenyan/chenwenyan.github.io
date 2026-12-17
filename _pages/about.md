@@ -46,16 +46,16 @@ Greetings! I am a Postdoctoral Researcher in the Hyperscale Systems and Cloud Ar
   <h2 id="research-interests">Research Interests</h2>
   <div class="research-topics">
     <div>
-      <h3>GPU virtualization</h3>
-      <p>Temporal and spatial GPU sharing to improve utilization while preserving performance isolation.</p>
+      <h3>LLM and video inference</h3>
+      <p>Adaptive KV caching and speculative decoding for LLM serving. Video codec signals for streaming vision-language inference and agentic video analytics.</p>
     </div>
     <div>
-      <h3>LLM inference</h3>
-      <p>Adaptive recomputation and kernel fusion to reduce inference latency for large language models.</p>
+      <h3>Cloud and GPU systems</h3>
+      <p>Workload analysis and resource prediction in production clouds. Interference-aware GPU sharing for workloads with service-level objectives.</p>
     </div>
     <div>
-      <h3>Multimodal serving</h3>
-      <p>Visual token pruning to reduce latency in vision-language models while maintaining accuracy.</p>
+      <h3>Distributed ML systems</h3>
+      <p>Client selection and synchronization in federated learning. Scheduling serverless inference across edge and cloud resources.</p>
     </div>
   </div>
 </section>

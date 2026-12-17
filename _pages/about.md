@@ -44,18 +44,19 @@ Greetings! I am a Postdoctoral Researcher in the Hyperscale Systems and Cloud Ar
 
 <section class="home-research">
   <h2 id="research-interests">Research Interests</h2>
+  <p>My research focuses on building efficient and scalable infrastructure for AI applications, particularly large language models (LLMs) and multimodal models. The overarching goal is to improve system efficiency while preserving application-level accuracy.</p>
   <div class="research-topics">
     <div>
-      <h3>Multimodal inference</h3>
-      <p>Using video codec signals to accelerate streaming vision-language inference and agentic video analytics. Adaptive KV caching and speculative decoding for LLM serving.</p>
+      <h3>Multimodal Inference</h3>
+      <p>Reducing computational redundancy and inference latency while preserving model accuracy in multimodal AI applications.</p>
     </div>
     <div>
-      <h3>Cloud and GPU systems</h3>
-      <p>Workload analysis and resource prediction in production clouds. Interference-aware GPU sharing for workloads with service-level objectives.</p>
+      <h3>Cloud and GPU Systems</h3>
+      <p>Improving resource utilization while ensuring performance isolation and meeting service-level objectives.</p>
     </div>
     <div>
-      <h3>Distributed ML systems</h3>
-      <p>Client selection and synchronization in federated learning. Scheduling serverless inference across edge and cloud resources.</p>
+      <h3>Distributed ML Systems</h3>
+      <p>Enhancing the efficiency and scalability of distributed training and inference in dynamic and heterogeneous environments.</p>
     </div>
   </div>
 </section>

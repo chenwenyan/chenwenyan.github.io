@@ -36,36 +36,18 @@ Greetings! I am a Postdoctoral Researcher in the Hyperscale Systems and Cloud Ar
 
 <section class="home-research">
   <h2 id="research-interests">Research Interests</h2>
-  <p>I design systems that improve GPU utilization and reduce inference latency for large language models and vision-language models.</p>
   <div class="research-topics">
     <div>
       <h3>GPU virtualization</h3>
-      <p>I study how workloads can share GPU time and resources while maintaining performance isolation.</p>
+      <p>Temporal and spatial GPU sharing to improve utilization while preserving performance isolation.</p>
     </div>
     <div>
       <h3>LLM inference</h3>
-      <p>I use adaptive recomputation and kernel fusion to accelerate large language model inference.</p>
+      <p>Adaptive recomputation and kernel fusion to reduce inference latency for large language models.</p>
     </div>
     <div>
       <h3>Multimodal serving</h3>
-      <p>I explore how pruning visual tokens can speed up vision-language models while preserving accuracy.</p>
+      <p>Visual token pruning to reduce latency in vision-language models while maintaining accuracy.</p>
     </div>
   </div>
-</section>
-
-<section class="home-service">
-  <h2 id="academic-service">Academic Service</h2>
-  <dl>
-    <dt>Journal Reviewer</dt>
-    <dd>
-      Journal of Systems Architecture (JoSA)<br>
-      IEEE Transactions on Cloud Computing (TCC)<br>
-      IEEE Transactions on Computers (TC)<br>
-      IEEE Transactions on Consumer Electronics (TCE)
-    </dd>
-    <dt>Technical Program Committee (TPC)</dt>
-    <dd>FAISys 2025, CCGrid 2027, ICDCS 2027</dd>
-    <dt>Web Chair</dt>
-    <dd>HIDS</dd>
-  </dl>
 </section>

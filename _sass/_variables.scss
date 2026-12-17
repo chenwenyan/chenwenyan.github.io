@@ -32,17 +32,17 @@ $grey-900: #212529;
 $white-color: #ffffff !default;
 $black-color: #000000 !default;
 
-// Morandi green palette for the light theme
-$morandi-text-color: #465047 !default;
-$morandi-muted-color: #718078 !default;
-$morandi-green: #78a583 !default;
-$morandi-green-dark: #64906c !default;
-$morandi-green-light: #e7eee7 !default;
-$morandi-footer-color: #405247 !default;
+// Slate blue palette for the light theme
+$slate-text-color: #293747 !default;
+$slate-muted-color: #58687a !default;
+$slate-blue: #355e87 !default;
+$slate-blue-dark: #234462 !default;
+$slate-blue-light: #e6edf5 !default;
+$slate-footer-color: #293b50 !default;
 
 // Theme colors
 
-$code-bg-color-light: rgba($morandi-green, 0.1);
+$code-bg-color-light: rgba($slate-blue, 0.1);
 $code-bg-color-dark: #2c3237 !default;
 
 // Font awesome location

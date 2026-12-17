@@ -227,6 +227,12 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+.home-profile > figure {
+  width: 85%;
+  max-width: 230px;
+  margin-inline: auto;
+}
+
 .home-research {
   clear: both;
   padding-top: 1rem;
@@ -235,7 +241,7 @@ ul.task-list input[type="checkbox"] {
 .research-topics {
   display: grid;
   gap: 1.5rem;
-  margin-bottom: 1.75rem;
+  margin: 1rem 0 1.75rem;
 }
 
 .research-topics h3 {
@@ -255,7 +261,7 @@ ul.task-list input[type="checkbox"] {
   gap: 0.25rem;
   margin: 1rem 0 2rem;
   padding: 1rem 1.25rem;
-  background: rgba(120, 165, 131, 0.1);
+  background: var(--global-code-bg-color);
   border-left: 3px solid var(--global-theme-color);
 }
 

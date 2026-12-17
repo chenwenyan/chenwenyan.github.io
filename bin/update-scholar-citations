@@ -1,0 +1,62 @@
+#!/usr/bin/env ruby
+# Refresh all tracked papers with a single public Scholar profile request.
+require "nokogiri"
+require "open-uri"
+require "yaml"
+
+def citation_counts(profile, user)
+  counts = {}
+  profile.css("tr.gsc_a_tr").each do |row|
+    link = row.at_css("a.gsc_a_at")&.[]("href")
+    next unless link
+
+    params = URI.decode_www_form(URI.parse(link).query.to_s).to_h
+    owner, id = params["citation_for_view"].to_s.split(":", 2)
+    next unless owner == user && id
+
+    cell = row.at_css("a.gsc_a_ac")
+    next unless cell
+
+    text = cell.text.strip.delete(",")
+    # Scholar uses an empty anchor with no destination for an uncited paper.
+    text = "0" if text.empty? && cell["href"] == ""
+    counts[id] = text.to_i if text.match?(/\A\d+\z/)
+  end
+  counts
+end
+
+if $PROGRAM_NAME == __FILE__
+  path = "_data/scholar_citations.yml"
+  papers = YAML.safe_load_file(path)
+  user = YAML.safe_load_file("_data/socials.yml").fetch("scholar_userid")
+  snapshot = ARGV.fetch(0)
+  previous = File.size?(snapshot) ? YAML.safe_load_file(snapshot) : {}
+  papers.each do |key, paper|
+    saved = previous[key]
+    paper["count"] = saved["count"] if saved && saved["id"] == paper["id"]
+  end
+
+  if ARGV.include?("--refresh")
+    begin
+      url = "https://scholar.google.com/citations?user=#{user}&hl=en&pagesize=100"
+      profile = URI.open(url, open_timeout: 10, read_timeout: 20) { |io| Nokogiri::HTML(io) }
+      counts = citation_counts(profile, user)
+      matched = 0
+      papers.each_value do |paper|
+        next unless counts.key?(paper["id"])
+
+        paper["count"] = counts.fetch(paper["id"])
+        matched += 1
+      end
+      puts "Scholar matched #{matched}/#{papers.size} papers."
+      warn "::warning::Keeping saved counts for missing papers." if matched < papers.size
+    rescue StandardError => e
+      warn "::warning::Cannot refresh Scholar counts, using saved data (#{e.message})"
+    end
+  end
+
+  File.write(path, YAML.dump(papers))
+  if ENV["GITHUB_OUTPUT"]
+    File.open(ENV["GITHUB_OUTPUT"], "a") { |out| out.puts "changed=#{previous != papers}" }
+  end
+end

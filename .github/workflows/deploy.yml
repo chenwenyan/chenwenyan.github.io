@@ -1,12 +1,15 @@
 name: Deploy site
 
 on:
+  schedule:
+    - cron: "0 22 * * *" # Daily at 06:00 Beijing time (UTC+8)
   push:
     branches:
       - master
       - main
     paths:
       - "assets/**"
+      - "bin/update-scholar-citations"
       - "_sass/**"
       - "**.bib"
       - "**.html"
@@ -35,6 +38,7 @@ on:
       - main
     paths:
       - "assets/**"
+      - "bin/update-scholar-citations"
       - "_sass/**"
       - "**.bib"
       - "**.html"
@@ -74,12 +78,27 @@ jobs:
         with:
           ruby-version: "3.3"
           bundler-cache: true
+      - name: Refresh Google Scholar citations
+        id: citations
+        run: |
+          options=()
+          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+            options+=(--refresh)
+          fi
+          git fetch --depth=1 --filter=blob:limit=16k origin gh-pages
+          snapshot="$RUNNER_TEMP/scholar_citations.yml"
+          if git cat-file -e FETCH_HEAD:scholar_citations.yml 2>/dev/null; then
+            git show FETCH_HEAD:scholar_citations.yml > "$snapshot"
+          fi
+          bundle exec ruby bin/update-scholar-citations "$snapshot" "${options[@]}"
       - name: Setup Python 🐍
+        if: github.event_name != 'schedule' || steps.citations.outputs.changed == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.13"
           cache: "pip" # caching pip dependencies
       - name: Update _config.yml ⚙️
+        if: github.event_name != 'schedule' || steps.citations.outputs.changed == 'true'
         uses: fjogeleit/yaml-update-action@main
         with:
           commitChange: false
@@ -87,17 +106,20 @@ jobs:
           propertyPath: "giscus.repo"
           value: ${{ github.repository }}
       - name: Install and Build 🔧
+        if: github.event_name != 'schedule' || steps.citations.outputs.changed == 'true'
         run: |
           sudo apt-get update && sudo apt-get install -y imagemagick
           pip3 install --upgrade nbconvert
           export JEKYLL_ENV=production
           bundle exec jekyll build
+          cp _data/scholar_citations.yml _site/scholar_citations.yml
       - name: Purge unused CSS 🧹
+        if: github.event_name != 'schedule' || steps.citations.outputs.changed == 'true'
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
       - name: Deploy 🚀
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && (github.event_name != 'schedule' || steps.citations.outputs.changed == 'true')
         uses: JamesIves/github-pages-deploy-action@v4
         with:
           folder: _site

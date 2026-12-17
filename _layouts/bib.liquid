@@ -265,6 +265,19 @@
       {% if entry.website %}
         <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button">Website</a>
       {% endif %}
+      {% assign citation = site.data.scholar_citations[entry.key] %}
+      {% if site.enable_publication_badges.google_scholar and citation and site.data.socials.scholar_userid %}
+        {% assign scholar = site.data.socials.scholar_userid %}
+        <a
+          class="scholar-citations"
+          href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user={{ scholar }}&amp;citation_for_view={{ scholar }}:{{ citation.id }}"
+          title="Citations on Google Scholar"
+        >
+          <i class="fa-solid fa-quote-right" aria-hidden="true"></i>
+          {{ citation.count }}
+          {% if citation.count == 1 %}citation{% else %}citations{% endif %}
+        </a>
+      {% endif %}
     </div>
     {% if site.enable_publication_badges %}
       {% assign entry_has_altmetric_badge = false %}
@@ -278,7 +291,7 @@
       {% endif %}
 
       {% assign entry_has_google_scholar_badge = false %}
-      {% if entry.google_scholar_id %}
+      {% if entry.google_scholar_id and citation == null %}
         {% assign entry_has_google_scholar_badge = true %}
       {% endif %}
 

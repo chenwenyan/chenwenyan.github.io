@@ -10,10 +10,9 @@ profile:
   image_circular: false # crops the image to make it circular
   more_info: >
     <p>Wenyan Chen (陈文艳)</p>
-    <p>Email: wenyan.chen at ntu.edu.sg</p>
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
-social: true # includes social icons at the bottom of the page
+social: true # show contact links and visitor map
 
 announcements:
   enabled: true # includes a list of news items
@@ -33,6 +32,15 @@ Put your address / P.O. box / other info right below your picture. You can also 
 Link to your social media connections, too. This theme is set up to use [Font Awesome icons](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/), like the ones below. Add your Facebook, Twitter, LinkedIn, Google Scholar, or just disable all of them. -->
 
 Greetings! I am a Postdoctoral Researcher in the Hyperscale Systems and Cloud Architecture Lab at Nanyang Technological University (NTU), Singapore, working with [Prof. Dmitrii Ustiugov](https://ustiugov.github.io/). Previously, I was a PhD student at the Cloud and Distributed Systems ([CDS](https://cds-macau.github.io/)) Lab at University of Macau (2021.08–2025.08), co-supervised by [Prof. Huanle Xu (徐欢乐)](https://fic.um.edu.mo/people/huanlexu/) and [Prof. Kejiang Ye (叶可江)](https://people.ucas.edu.cn/~kejiang?language=en).
+
+{% if page.social %}
+
+<div class="home-contact">
+  <span>{{ site.data.socials.email | replace: '@', ' at ' }}</span>
+  <div class="contact-icons">{% include social.liquid %}</div>
+</div>
+{% if site.contact_note %}{{ site.contact_note }}{% endif %}
+{% endif %}
 
 <section class="home-research">
   <h2 id="research-interests">Research Interests</h2>
